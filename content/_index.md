@@ -25,9 +25,9 @@ We built a set of non-Gaussian priors for general black-box optimization, and ou
 
 ---
 
-We are interested in a global optimization problem where we want to find the global optimum of an unknown function `$f : X\to\R$` in a sample-efficient setting.
-We assume every evaluation is expensive, so we must balance exploring uncertain regions with exploiting promising observations -- the exploration-exploitation tradeoff.
-Bayesian optimization with Gaussian processes (GPs) is a classic approach to this type of problem, but the surrogate is restricted to Gaussian priors [^bayesopt-book] .
+We are interested in global optimization problems where we want to optimize an unknown function `$f : X\to\R$` in a sample-efficient setting.
+We assume every evaluation is expensive, so we must balance exploring uncertain regions with exploiting promising observations---this is the explore-exploit tradeoff.
+Bayesian optimization is a classical and state-of-the-art approach to this problem, but models are generally restricted to Gaussian priors [^bayesopt-book].
 More recently, prior-fitted networks (PFNs) have shown that transformers can approximate the posterior predictive distribution `$p(y \mid D, x)$`, suggesting a meta-learning scheme for optimization [^pfn] [^pfns4bo] [^tabpfn].
 PFNs support flexible priors while shifting the training burden to the pre-training stage, but need output discretization to represent predictive distributions and still require a decision rule after quantifying uncertainty.
 Meanwhile, with the huge success of diffusion models in computer vision, there has been more work using expressive generative models for black-box optimization.
@@ -38,9 +38,9 @@ However, much of this work comes with bespoke training loss functions or regular
 
 In our work, we suggest a framework doing in-context Thompson sampling using pre-trained diffusion transformers [^dit] while keeping the pipeline simple and rooted in decision-theoretic principles.
 
-{ <figure(alt=["PFN-Thompson-sampling"], src=["overview.svg"], dark_invert=[true]> }
+{% <figure alt={["PFN-Thompson-sampling"]} src={["overview.svg"]} dark_invert={[true]}> %}
 **Figure 1.** A visual illustration of our pipeline.
-{ </figure> }
+{% </figure> %}
 
 While training, we first sample objective functions `$f$` from our prior and build datasets of input-output pairs to feed into transformers.
 Through cross-attention, this information is fused with a sampled diffusion time step `$t$` and intermediate state `$z_t$`.
@@ -78,9 +78,9 @@ To obtain a more general prior with distortions, we take `$n$` to be an untraine
 Its randomly initialized weights create a random warping, while we can still control its strength with the standard deviation of the normal distribution where we initialize the weights.
 Since this is a bijective transformation, the unimodality is still preserved.
 
-{ <figure alt=['Prior-examples'], src=["prior_samples.svg"], dark_invert=[true]> }
+{% <figure alt={['Prior-examples']} src={["prior_samples.svg"]} dark_invert={[true]}> %}
 **Figure 2.** A few sampled functions from the unimodal and EWP priors in 2D.
-{ </figure> }
+{% </figure> %}
 
 We also propose two wiggle priors based on GPs using random Fourier features (RFFs) [^rffs] in the paper.
 One uses a fixed lengthscale with RFFs, and the other uses different lengthscales for different frequencies in RFFs.
@@ -90,13 +90,13 @@ One uses a fixed lengthscale with RFFs, and the other uses different lengthscale
 We tested our method on both synthetic and empirical benchmark against diffusion-based and GP-based baselines, as shown in the below.
 Our approach is denoted as PFN with different priors in parentheses where EWP-GP and EWP-U represent the two different wiggle priors.
 
-{ <figure alt=["Synthetic"], src=["synthetic.svg"], dark_invert=[true]> }
+{% <figure alt={["Synthetic"]} src={["synthetic.svg"]} dark_invert={[true]}> %}
 **Figure 3.** Comparison of regret on synthetic benchmarks under various priors.
-{ </figure> }
+{% </figure> %}
 
-{% <figure alt=["Empirical"], src=["empirical.svg"], dark_invert=[true]> }
+{% <figure alt={["Empirical"]} src={["empirical.svg"]} dark_invert={[true]}> %}
 **Figure 4.** Comparison of regret on synthetic benchmarks under various priors.
-{ </figure> }
+{% </figure> %}
 
 The results show that at least one of our priors shows matching or better performance in almost all cases, while baselines perform inconsistently across problem sets.
 We also find that the best-performing prior varies across input dimensions and benchmarks.
