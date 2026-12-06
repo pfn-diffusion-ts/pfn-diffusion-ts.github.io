@@ -2,12 +2,13 @@
 title = "Thompson Sampling using Prior-fitted Diffusion Transformers"
 [extra]
 authors = [
-    {name = "Sihwa Park*", url = "https://sihwa.ai"},
-    {name = "Jingsen Zhu*", url = "https://jingsenzhu.github.io/"},
+    {name = "Sihwa Park", url = "https://sihwa.ai", star = true},
+    {name = "Jingsen Zhu", url = "https://jingsenzhu.github.io/", star = true},
     {name = "Vinamr Jain", url = "https://vinamr.dev"},
     {name = "Sheng-Yen Chou", url = "https://frankccccc.github.io/"},
     {name = "Alexander Terenin", url = "https://avt.im/"},
 ]
+star = "Equal contribution"
 venue = {name = "NeurIPS", date = 2026-12-06, url = "https://neurips.cc/Conferences/2026"}
 buttons = [
     {name = "Paper", url = "https://arxiv.org/abs/2611.14656"},
@@ -37,9 +38,9 @@ However, much of this work comes with bespoke training loss functions or regular
 
 In our work, we suggest a framework doing in-context Thompson sampling using pre-trained diffusion transformers [^dit] while keeping the pipeline simple and rooted in decision-theoretic principles.
 
-{% figure(alt=["PFN-Thompson-sampling"], src=["overview.svg"], dark_invert=[true]) %}
+{ <figure(alt=["PFN-Thompson-sampling"], src=["overview.svg"], dark_invert=[true]> }
 **Figure 1.** A visual illustration of our pipeline.
-{% end %}
+{ </figure> }
 
 While training, we first sample objective functions `$f$` from our prior and build datasets of input-output pairs to feed into transformers.
 Through cross-attention, this information is fused with a sampled diffusion time step `$t$` and intermediate state `$z_t$`.
@@ -77,9 +78,9 @@ To obtain a more general prior with distortions, we take `$n$` to be an untraine
 Its randomly initialized weights create a random warping, while we can still control its strength with the standard deviation of the normal distribution where we initialize the weights.
 Since this is a bijective transformation, the unimodality is still preserved.
 
-{% figure(alt=["Prior-examples"], src=["prior_samples.svg"], dark_invert=[true]) %}
+{ <figure alt=['Prior-examples'], src=["prior_samples.svg"], dark_invert=[true]> }
 **Figure 2.** A few sampled functions from the unimodal and EWP priors in 2D.
-{% end %}
+{ </figure> }
 
 We also propose two wiggle priors based on GPs using random Fourier features (RFFs) [^rffs] in the paper.
 One uses a fixed lengthscale with RFFs, and the other uses different lengthscales for different frequencies in RFFs.
@@ -89,13 +90,13 @@ One uses a fixed lengthscale with RFFs, and the other uses different lengthscale
 We tested our method on both synthetic and empirical benchmark against diffusion-based and GP-based baselines, as shown in the below.
 Our approach is denoted as PFN with different priors in parentheses where EWP-GP and EWP-U represent the two different wiggle priors.
 
-{% figure(alt=["Synthetic"], src=["synthetic.svg"], dark_invert=[true]) %}
+{ <figure alt=["Synthetic"], src=["synthetic.svg"], dark_invert=[true]> }
 **Figure 3.** Comparison of regret on synthetic benchmarks under various priors.
-{% end %}
+{ </figure> }
 
-{% figure(alt=["Empirical"], src=["empirical.svg"], dark_invert=[true]) %}
+{% <figure alt=["Empirical"], src=["empirical.svg"], dark_invert=[true]> }
 **Figure 4.** Comparison of regret on synthetic benchmarks under various priors.
-{% end %}
+{ </figure> }
 
 The results show that at least one of our priors shows matching or better performance in almost all cases, while baselines perform inconsistently across problem sets.
 We also find that the best-performing prior varies across input dimensions and benchmarks.
